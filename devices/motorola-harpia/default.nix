@@ -70,9 +70,8 @@
     };
   };
 
-  mobile.system.type = "android";
-  mobile.system.android.flashingMethod = "lk2nd";
-  boot.loader.generic-extlinux-compatible.enable = lib.mkForce true;
+  mobile.system.type = "lk2nd";
+  mobile.outputs.lk2nd.package = pkgs.lk2nd.override { soc = "msm8916"; };
 
   mobile.kernel.structuredConfig = [
     (helpers: with helpers; {
